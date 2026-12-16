@@ -1,0 +1,850 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Products | Glamette</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: #F7F2EC;
+    color: #342720;
+    font-family: Arial, sans-serif;
+}
+
+.product-header {
+    background: #342720;
+    color: white;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-header h2 { margin: 0; letter-spacing: 3px; }
+
+.product-header a {
+    color: #F5E9DC;
+    text-decoration: none;
+}
+
+.product-container {
+    max-width: 1150px;
+    width: 92%;
+    margin: 35px auto;
+}
+
+.product-title h1 { color: #49382F; margin-bottom: 8px; }
+.product-title p { color: #8D796A; }
+
+.product-form-card, .product-list-card {
+    background: #FFFCF8;
+    border: 1px solid #E9DED1;
+    border-radius: 13px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.product-form-card h2, .product-list-card h2 {
+    color: #49382F;
+    margin-top: 0;
+}
+
+.product-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group.full, .section-divider, .variant-list, .form-actions {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: #5C493D;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D8C8B8;
+    border-radius: 7px;
+    background: white;
+    font-size: 14px;
+}
+
+.form-group textarea { min-height: 90px; resize: vertical; }
+
+.section-divider {
+    border-top: 1px solid #E9DED1;
+    padding-top: 18px;
+}
+
+.section-divider h3 { color: #49382F; margin: 0 0 6px; }
+.section-divider p { color: #8D796A; font-size: 12px; }
+
+.variant-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.variant-box {
+    background: #F8F3ED;
+    border: 1px solid #E4D6C8;
+    border-radius: 10px;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.variant-heading {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.variant-heading h4 { margin: 0; color: #49382F; }
+
+.variant-remove {
+    border: none;
+    background: #F5E5E1;
+    color: #A04438;
+    padding: 7px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.image-preview {
+    width: 110px;
+    height: 110px;
+    border: 1px dashed #B9A18C;
+    border-radius: 9px;
+    display: none;
+    object-fit: cover;
+    margin-top: 8px;
+}
+
+.image-hint { font-size: 11px; color: #9B806B; }
+
+.add-variant-btn, .cancel-btn {
+    background: #EFE5D9;
+    color: #49382F;
+    border: 1px solid #D8C8B8;
+    border-radius: 7px;
+    padding: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.save-btn {
+    background: #49382F;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 14px 25px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cancel-btn { display: none; margin-left: 8px; }
+
+.message {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.flash-message {
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 15px;
+    background: #EFE5D9;
+    color: #49382F;
+}
+
+.flash-message.error {
+    background: #F5E5E1;
+    color: #A04438;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.saved-product {
+    border: 1px solid #E9DED1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+}
+
+.saved-product img.main-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    background: #F0E9E2;
+}
+
+.saved-product-info { padding: 15px; }
+
+.saved-product-info h3 {
+    color: #49382F;
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.saved-product-info p {
+    color: #806F63;
+    font-size: 12px;
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+}
+
+.saved-price {
+    color: #49382F !important;
+    font-size: 17px !important;
+    font-weight: 700;
+}
+
+.variant-summary {
+    background: #F8F3ED;
+    padding: 10px;
+    border-radius: 7px;
+    margin-top: 10px;
+}
+
+.variant-summary p { margin: 5px 0; }
+
+.product-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.edit-btn, .delete-btn {
+    border: none;
+    padding: 9px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.edit-btn { background: #EFE5D9; color: #49382F; }
+.delete-btn { background: #F5E5E1; color: #A04438; }
+
+.empty-products {
+    color: #9B806B;
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.section-note {
+    font-size: 12px;
+    color: #8D796A;
+    margin-top: -8px;
+}
+
+@media(max-width:750px) {
+    .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media(max-width:520px) {
+    .product-form, .variant-box { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: 1fr; }
+    .product-header { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="product-header">
+    <h2>GLAMETTE</h2>
+    <a href="{{ url_for('admin_dashboard') }}">← Admin Dashboard</a>
+</header>
+
+<main class="product-container">
+
+    <div class="product-title">
+        <h1>Product Management</h1>
+        <p>Add and manage your Glamette products.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, msg in messages %}
+            <div class="flash-message {{ category }}">{{ msg }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="product-form-card">
+        <h2 id="formHeading">Add New Product</h2>
+
+        <form id="productForm"
+              class="product-form"
+              method="POST"
+              action="{{ url_for('admin_products') }}"
+              enctype="multipart/form-data">
+
+            <input type="hidden" name="product_id" id="productId">
+
+            <div class="form-group">
+                <label>Product Name *</label>
+                <input type="text" name="product_name" id="productName"
+                       placeholder="Enter product name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category *</label>
+                <select name="product_category" id="productCategory" required>
+                    <option value="">Select Category</option>
+                    <option value="Bags">Bags</option>
+                    <option value="Jewellery">Jewellery</option>
+                    <option value="Cosmetics">Cosmetics</option>
+                    <option value="Perfume">Perfume</option>
+                    <option value="Watches">Watches</option>
+                    <option value="Phone Covers">Phone Covers</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Others">Others</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Price (৳) *</label>
+                <input type="number" name="product_price" id="productPrice"
+                       min="0.01" step="0.01" required>
+            </div>
+
+            <div class="form-group full">
+                <label>Description</label>
+                <textarea name="product_description" id="productDescription"
+                          placeholder="Write product details..."></textarea>
+            </div>
+
+            <div class="section-divider">
+                <h3>Product Color Variants</h3>
+                <p>Each color can have its own image, stock and availability.</p>
+            </div>
+
+            <div id="variantContainer" class="variant-list"></div>
+
+            <button type="button" id="addVariantBtn" class="add-variant-btn">
+                + Add Another Color
+            </button>
+
+            <div class="form-actions">
+                <button type="submit" id="saveProductBtn" class="save-btn">
+                    + Save Product
+                </button>
+
+                <button type="button" id="cancelEditBtn" class="cancel-btn">
+                    Cancel Edit
+                </button>
+
+                <p id="productMessage" class="message"></p>
+            </div>
+        </form>
+    </section>
+
+    <section class="product-list-card">
+        <h2>SQLite Products</h2>
+        <p class="section-note">Products saved in your Flask database.</p>
+
+        <div class="products-grid" id="sqliteProductsGrid">
+
+            {% for product in products %}
+            <article class="saved-product">
+
+                {% set first_variant = product.variants[0] if product.variants else none %}
+
+                {% if first_variant and first_variant.image_path %}
+                    <img class="main-image"
+                         src="{{ url_for('static', filename=first_variant.image_path) }}"
+                         alt="{{ product.name }}">
+                {% else %}
+                    <div class="main-image"></div>
+                {% endif %}
+
+                <div class="saved-product-info">
+                    <h3>{{ product.name }}</h3>
+
+                    <p>Category: {{ product.category }}</p>
+
+                    <p class="saved-price">
+                        ৳ {{ "%.2f"|format(product.price) }}
+                    </p>
+
+                    <p>
+                        Total Stock:
+                        {{ product.variants | sum(attribute='stock') }}
+                    </p>
+
+                    <div class="variant-summary">
+                        {% for variant in product.variants %}
+                            <p>
+                                **{{ variant.color_name }}**
+                                — Stock: {{ variant.stock }}
+                                — {{ variant.availability | replace('_', ' ') | title }}
+                            </p>
+                        {% endfor %}
+                    </div>
+
+                    <p>{{ product.description or "No description added." }}</p>
+
+                    <div class="product-actions">
+                        <button type="button"
+                                class="edit-btn"
+                                onclick="editSQLiteProduct({{ product.id }})">
+                            Edit Product
+                        </button>
+
+                        <form method="POST"
+                              action="{{ url_for('admin_delete_product', product_id=product.id) }}"
+                              onsubmit="return confirm('Delete this product?');">
+                            <button type="submit" class="delete-btn">
+                                Delete Product
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+
+            {% if not products %}
+                <p class="empty-products">No SQLite products added yet.</p>
+            {% endif %}
+
+        </div>
+    </section>
+
+    <section class="product-list-card">
+        <h2>Previous Products</h2>
+        <p class="section-note">
+            These products remain in your browser's existing IndexedDB storage.
+            They are not deleted or moved to SQLite.
+        </p>
+
+        <p id="oldProductCount">Loading previous products...</p>
+        <div id="oldProductsGrid" class="products-grid"></div>
+    </section>
+
+</main>
+
+<script>
+const form = document.getElementById("productForm");
+const variantContainer = document.getElementById("variantContainer");
+const addVariantBtn = document.getElementById("addVariantBtn");
+const cancelEditBtn = document.getElementById("cancelEditBtn");
+const saveProductBtn = document.getElementById("saveProductBtn");
+const productMessage = document.getElementById("productMessage");
+
+let database = null;
+let oldProducts = [];
+
+const availabilityLabels = {
+    in_stock: "In Stock",
+    pre_order: "Pre-order",
+    out_of_stock: "Out of Stock"
+};
+
+
+// =====================================
+// VARIANT FORM
+// =====================================
+
+function addVariantRow(data = {}) {
+    const box = document.createElement("div");
+    box.className = "variant-box";
+
+    const heading = document.createElement("div");
+    heading.className = "variant-heading";
+
+    const title = document.createElement("h4");
+    title.textContent = "Color Variant";
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "variant-remove";
+    remove.textContent = "Remove";
+
+    heading.append(title, remove);
+
+    const colorGroup = createField("Color Name *");
+    const color = document.createElement("input");
+    color.type = "text";
+    color.name = "variant_color";
+    color.className = "variant-color";
+    color.required = true;
+    color.placeholder = "Beige, Black, Brown";
+    color.value = data.color_name || "";
+    colorGroup.append(color);
+
+    const stockGroup = createField("Stock Quantity *");
+    const stock = document.createElement("input");
+    stock.type = "number";
+    stock.name = "variant_stock";
+    stock.min = "0";
+    stock.step = "1";
+    stock.required = true;
+    stock.value = data.stock ?? 0;
+    stockGroup.append(stock);
+
+    const statusGroup = createField("Availability *");
+    const status = document.createElement("select");
+    status.name = "variant_status";
+    status.required = true;
+
+    [
+        ["in_stock", "In Stock"],
+        ["pre_order", "Pre-order"],
+        ["out_of_stock", "Out of Stock"]
+    ].forEach(([value, label]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        status.append(option);
+    });
+
+    status.value = data.availability || "in_stock";
+    statusGroup.append(status);
+
+    const imageGroup = createField("Color Image *");
+    const image = document.createElement("input");
+    image.type = "file";
+    image.name = "variant_image";
+    image.accept = "image/*";
+
+    const oldImage = document.createElement("input");
+    oldImage.type = "hidden";
+    oldImage.name = "variant_old_image";
+    oldImage.value = data.image_path || "";
+
+    const variantId = document.createElement("input");
+    variantId.type = "hidden";
+    variantId.name = "variant_id";
+    variantId.value = data.id || "";
+
+    const hint = document.createElement("span");
+    hint.className = "image-hint";
+    hint.textContent = data.image_path
+        ? "Current image retained. Select a new image to replace it."
+        : "Choose an image. Maximum 5 MB.";
+
+    const preview = document.createElement("img");
+    preview.className = "image-preview";
+    preview.alt = "Color preview";
+
+    if (data.image_path) {
+        preview.src = "/static/" + data.image_path;
+        preview.style.display = "block";
+    }
+
+    image.addEventListener("change", function() {
+        const file = this.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+            alert("Please select a valid image.");
+            this.value = "";
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("Image must be 5 MB or less.");
+            this.value = "";
+            return;
+        }
+
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+        hint.textContent = file.name;
+    });
+
+    imageGroup.append(image, oldImage, variantId, hint, preview);
+
+    box.append(
+        heading,
+        colorGroup,
+        stockGroup,
+        statusGroup,
+        imageGroup
+    );
+
+    remove.addEventListener("click", function() {
+        if (variantContainer.children.length <= 1) {
+            alert("At least one variant is required.");
+            return;
+        }
+
+        box.remove();
+        updateVariantNumbers();
+    });
+
+    variantContainer.appendChild(box);
+    updateVariantNumbers();
+}
+
+function createField(labelText) {
+    const group = document.createElement("div");
+    group.className = "form-group";
+
+    const label = document.createElement("label");
+    label.textContent = labelText;
+
+    group.appendChild(label);
+    return group;
+}
+
+function updateVariantNumbers() {
+    const boxes = variantContainer.querySelectorAll(".variant-box");
+
+    boxes.forEach((box, index) => {
+        box.querySelector(".variant-heading h4").textContent =
+            "Color Variant " + (index + 1);
+
+        box.querySelector(".variant-remove").style.display =
+            boxes.length === 1 ? "none" : "inline-block";
+    });
+}
+
+addVariantBtn.addEventListener("click", () => addVariantRow());
+
+addVariantRow();
+
+
+// =====================================
+// FORM RESET
+// =====================================
+
+function resetForm() {
+    form.reset();
+    document.getElementById("productId").value = "";
+
+    variantContainer.innerHTML = "";
+    addVariantRow();
+
+    document.getElementById("formHeading").textContent = "Add New Product";
+    saveProductBtn.textContent = "+ Save Product";
+    cancelEditBtn.style.display = "none";
+}
+
+cancelEditBtn.addEventListener("click", function() {
+    resetForm();
+    productMessage.textContent = "Edit cancelled.";
+});
+
+
+// =====================================
+// EDIT SQLITE PRODUCT
+// =====================================
+
+async function editSQLiteProduct(productId) {
+    try {
+        const response = await fetch("/api/admin/products/" + productId);
+
+        if (!response.ok) {
+            throw new Error("Could not load product details.");
+        }
+
+        const product = await response.json();
+
+        document.getElementById("productId").value = product.id;
+        document.getElementById("productName").value = product.name;
+        document.getElementById("productCategory").value = product.category;
+        document.getElementById("productPrice").value = product.price;
+        document.getElementById("productDescription").value =
+            product.description || "";
+
+        variantContainer.innerHTML = "";
+
+        product.variants.forEach(variant => addVariantRow(variant));
+
+        document.getElementById("formHeading").textContent = "Edit Product";
+        saveProductBtn.textContent = "Save Changes";
+        cancelEditBtn.style.display = "inline-block";
+
+        document.querySelector(".product-form-card").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+        alert(error.message);
+    }
+}
+
+
+// =====================================
+// FORM VALIDATION
+// =====================================
+
+form.addEventListener("submit", function(event) {
+    const boxes = variantContainer.querySelectorAll(".variant-box");
+
+    if (!boxes.length) {
+        event.preventDefault();
+        alert("Add at least one color variant.");
+        return;
+    }
+
+    for (const box of boxes) {
+        const imageInput = box.querySelector('[name="variant_image"]');
+        const oldImage = box.querySelector('[name="variant_old_image"]').value;
+        const file = imageInput.files[0];
+
+        if (!file && !oldImage) {
+            event.preventDefault();
+            alert("Please select an image for every color variant.");
+            return;
+        }
+
+        if (file && file.size > 5 * 1024 * 1024) {
+            event.preventDefault();
+            alert("Each image must be 5 MB or less.");
+            return;
+        }
+    }
+
+    saveProductBtn.disabled = true;
+    saveProductBtn.textContent = "Saving...";
+});
+
+
+// =====================================
+// PREVIOUS INDEXEDDB PRODUCTS
+// =====================================
+
+function loadOldProducts() {
+    const count = document.getElementById("oldProductCount");
+    const grid = document.getElementById("oldProductsGrid");
+
+    const request = indexedDB.open("GlametteProductDB", 1);
+
+    request.onupgradeneeded = function(event) {
+        const db = event.target.result;
+
+        if (!db.objectStoreNames.contains("products")) {
+            db.createObjectStore("products", { keyPath: "id" });
+        }
+    };
+
+    request.onsuccess = function(event) {
+        database = event.target.result;
+
+        if (!database.objectStoreNames.contains("products")) {
+            count.textContent = "No previous products found.";
+            return;
+        }
+
+        const transaction = database.transaction(["products"], "readonly");
+        const store = transaction.objectStore("products");
+        const getRequest = store.getAll();
+
+        getRequest.onsuccess = function() {
+            oldProducts = getRequest.result || [];
+            displayOldProducts(oldProducts);
+        };
+
+        getRequest.onerror = function() {
+            count.textContent = "Could not load previous products.";
+        };
+    };
+
+    request.onerror = function() {
+        count.textContent = "Previous product storage unavailable.";
+    };
+}
+
+function displayOldProducts(products) {
+    const grid = document.getElementById("oldProductsGrid");
+    const count = document.getElementById("oldProductCount");
+
+    grid.innerHTML = "";
+    count.textContent = products.length + " previous product(s)";
+
+    if (!products.length) {
+        grid.innerHTML =
+            '<p class="empty-products">No previous products found.</p>';
+        return;
+    }
+
+    products.sort((a, b) => Number(b.id) - Number(a.id));
+
+    products.forEach(product => {
+        const card = document.createElement("article");
+        card.className = "saved-product";
+
+        const image = document.createElement("img");
+        image.className = "main-image";
+        image.alt = product.name || "Product";
+
+        const variants = product.variants || [{
+            color: "Default",
+            stock: product.stock || 0,
+            status: product.status || "In Stock",
+            image: product.image
+        }];
+
+        if (variants[0] && variants[0].image) {
+            try {
+                image.src = URL.createObjectURL(variants[0].image);
+            } catch (error) {
+                image.alt = "Image unavailable";
+            }
+        }
+
+        const info = document.createElement("div");
+        info.className = "saved-product-info";
+
+        const name = document.createElement("h3");
+        name.textContent = product.name || "Unnamed Product";
+
+        const category = document.createElement("p");
+        category.textContent = "Category: " + (product.category || "Other");
+
+        const price = document.createElement("p");
+        price.className = "saved-price";
+        price.textContent = "৳ " + Number(product.price || 0).toLocaleString("en-BD");
+
+        const summary = document.createElement("div");
+        summary.className = "variant-summary";
+
+        variants.forEach(variant => {
+            const line = document.createElement("p");
+            line.textContent =
+                (variant.color || "Default") +
+                " — Stock: " + (variant.stock || 0) +
+                " — " + (variant.status || "In Stock");
+
+            summary.appendChild(line);
+        });
+
+        const description = document.createElement("p");
+        description.textContent = product.description || "No description.";
+
+        info.append(name, category, price, summary, description);
+        card.append(image, info);
+        grid.appendChild(card);
+    });
+}
+
+loadOldProducts();
+
+</script>
+
+</body>
+</html>

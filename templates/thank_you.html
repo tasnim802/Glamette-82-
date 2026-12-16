@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Successful | Glamette</title>
+
+    <link rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .thankyou-section {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 15px;
+            background: #F7F2EC;
+        }
+
+        .thankyou-card {
+            width: 100%;
+            max-width: 600px;
+            padding: 45px 35px;
+            background: #FFFCF8;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(73, 56, 47, 0.10);
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: #E8F3E9;
+            color: #3B8750;
+            font-size: 42px;
+            line-height: 75px;
+            font-weight: bold;
+        }
+
+        .thankyou-subtitle {
+            color: #8D715D;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .thankyou-card h1 {
+            color: #49382F;
+            font-size: 38px;
+            margin: 12px 0;
+        }
+
+        .thankyou-card h3 {
+            color: #49382F;
+            font-size: 19px;
+        }
+
+        .thankyou-message {
+            color: #75665D;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .thankyou-divider {
+            height: 1px;
+            background: #E9DED1;
+            margin: 25px 0;
+        }
+
+        .order-details {
+            background: #F7F2EC;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .order-details p {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #49382F;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .order-details strong {
+            color: #49382F;
+        }
+
+        .order-status {
+            color: #39834C;
+            font-weight: bold;
+        }
+
+        .thankyou-note {
+            color: #8D715D;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .thankyou-button {
+            display: block;
+            padding: 14px;
+            background: #49382F;
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        .thankyou-button:hover {
+            background: #8D715D;
+            color: white;
+            text-decoration: none;
+        }
+
+        .thankyou-home {
+            display: inline-block;
+            margin-top: 18px;
+            color: #8D715D;
+            text-decoration: none;
+        }
+
+        .thankyou-home:hover {
+            color: #49382F;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+
+            .thankyou-card {
+                padding: 35px 20px;
+            }
+
+            .thankyou-card h1 {
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-default glam-navbar">
+
+    <div class="container">
+
+        <div class="navbar-header">
+
+            <a class="navbar-brand" href="{{ url_for('home') }}">
+
+                <img
+                    src="{{ url_for('static', filename='images/glamette-logo (2).jpeg') }}"
+                    class="site-logo"
+                    alt="Glamette">
+
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ORDER SUCCESS SECTION -->
+
+<section class="thankyou-section">
+
+    <div class="thankyou-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <p class="thankyou-subtitle">
+            ORDER CONFIRMED
+        </p>
+
+        <h1>Thank You!</h1>
+
+        <h3>Your Order Has Been Submitted!</h3>
+
+        <p class="thankyou-message">
+
+            Thank you for shopping with Glamette.
+
+            We have successfully received your order
+            and our team will review it soon.
+
+        </p>
+
+
+        <!-- ORDER INFORMATION -->
+
+        <div class="thankyou-divider"></div>
+
+        <div class="order-details">
+
+            <p>
+                <strong>Order Number</strong>
+
+                <span>
+                    {{ order_number or (order.get('order_number') if order else 'N/A') }}
+                </span>
+            </p>
+
+            <p>
+                <strong>Total Amount</strong>
+
+                <strong>
+                    ৳{{ "%.2f"|format(total_amount or 0) }}
+                </strong>
+            </p>
+
+            <p>
+                <strong>Order Status</strong>
+
+                <span class="order-status">
+                    Submitted
+                </span>
+            </p>
+
+        </div>
+
+
+        <p class="thankyou-note">
+
+            Your order is now submitted.
+
+            Our admin team will review your order
+            and update its status.
+
+        </p>
+
+
+        <!-- BUTTONS -->
+
+        <a href="{{ url_for('products') }}"
+           class="thankyou-button">
+
+            Continue Shopping →
+
+        </a>
+
+        <a href="{{ url_for('home') }}"
+           class="thankyou-home">
+
+            Back to Home
+
+        </a>
+
+    </div>
+
+</section>
+
+</body>
+</html>

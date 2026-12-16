@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Glamette</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar navbar-default glam-navbar">
+    <div class="container">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='images/glamette-logo (2).jpeg') }}" class="site-logo" alt="Glamette">
+            </a>
+        </div>
+    </div>
+</nav>
+
+<section class="checkout-section">
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="subtitle">ALMOST THERE</p>
+            <h2>Checkout</h2>
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-7">
+                <div class="checkout-box">
+
+                    <h3>Delivery Information</h3>
+
+                    <form id="checkoutForm" action="{{ url_for('checkout') }}" method="POST">
+
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" name="name" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" name="phone" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Delivery Address</label>
+                            <textarea name="address" class="form-control" rows="3" required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>City / District</label>
+                            <input type="text" name="city" class="form-control" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Additional Note (Optional)</label>
+                            <textarea name="note" class="form-control" rows="2"></textarea>
+                        </div>
+
+                        <input type="hidden" name="cart_data" id="checkoutCartData">
+
+                        <button type="submit" class="login-submit">
+                            Confirm Order →
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+                    <div id="checkoutItems"></div>
+                    <hr>
+
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong id="checkoutSubtotal">৳ 0</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Payment Type</span>
+                        <strong>Advance Payment</strong>
+                    </div>
+
+                    <p class="cart-note">
+                        Your order will be processed after payment information
+                        is submitted and verified by the admin.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    var cart = [];
+
+    try {
+        cart = JSON.parse(
+            localStorage.getItem("glametteCart") || "[]"
+        );
+    } catch (error) {
+        console.error("Cart loading error:", error);
+    }
+
+    var itemsContainer = document.getElementById("checkoutItems");
+    var subtotalElement = document.getElementById("checkoutSubtotal");
+    var form = document.getElementById("checkoutForm");
+    var cartInput = document.getElementById("checkoutCartData");
+
+    var subtotal = 0;
+
+    if (itemsContainer) {
+        itemsContainer.innerHTML = "";
+    }
+
+    cart.forEach(function (item) {
+
+        var price = Number(item.price) || 0;
+        var quantity = Number(item.quantity) || 0;
+        var total = price * quantity;
+
+        subtotal += total;
+
+        if (itemsContainer) {
+            var row = document.createElement("p");
+            row.textContent = item.name + " × " + quantity +
+                " — ৳ " + total.toFixed(2);
+
+            itemsContainer.appendChild(row);
+        }
+
+    });
+
+    if (subtotalElement) {
+        subtotalElement.textContent = "৳ " + subtotal.toFixed(2);
+    }
+
+    if (form && cartInput) {
+        form.addEventListener("submit", function (event) {
+
+            if (!cart.length) {
+                event.preventDefault();
+                alert("Your cart is empty!");
+                return;
+            }
+
+            cartInput.value = JSON.stringify(cart);
+        });
+    }
+
+});
+</script>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

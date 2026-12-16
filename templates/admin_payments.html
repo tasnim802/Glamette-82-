@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment Management | Glamette</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .payment-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .payment-container h2 {
+            color: #49382F;
+            margin-bottom: 25px;
+        }
+
+        .payment-table-wrapper {
+            overflow-x: auto;
+            background: #FFFCF8;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .payment-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        .payment-table th,
+        .payment-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #E9DED1;
+        }
+
+        .payment-table th {
+            background: #F7F2EC;
+            color: #49382F;
+        }
+
+        .payment-table td {
+            color: #49382F;
+        }
+
+        .payment-table select {
+            padding: 8px;
+            border: 1px solid #B9A18C;
+            border-radius: 6px;
+        }
+
+        .update-btn {
+            padding: 8px 12px;
+            background: #49382F;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .update-btn:hover {
+            background: #8D715D;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #49382F;
+            text-decoration: none;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="payment-container">
+
+    <a href="{{ url_for('admin_dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <h2>Payment Management</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="payment-table-wrapper">
+
+        <table class="payment-table">
+
+            <thead>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>Order Number</th>
+                    <th>Customer</th>
+                    <th>Method</th>
+                    <th>Transaction ID</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for payment in payments %}
+
+                <tr>
+                    <td>{{ payment.payment_id }}</td>
+
+                    <td>{{ payment.order_number or payment.order_id }}</td>
+
+                    <td>
+                        {{ payment.customer_name or 'N/A' }}
+                        <br>
+                        <small>{{ payment.customer_email or '' }}</small>
+                    </td>
+
+                    <td>{{ payment.payment_method }}</td>
+
+                    <td>{{ payment.transaction_id or 'N/A' }}</td>
+
+                    <td>৳{{ "%.2f"|format(payment.payment_amount or 0) }}</td>
+
+                    <td>{{ payment.payment_status|title }}</td>
+
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('admin_payments') }}">
+
+                            <input type="hidden"
+                                   name="payment_id"
+                                   value="{{ payment.payment_id }}">
+
+
+
+
+
+<select name="payment_status">
+
+    <option value="pending"
+        {% if payment.payment_status == 'pending' %}selected{% endif %}>
+        Pending
+    </option>
+
+    <option value="verified"
+        {% if payment.payment_status == 'verified' %}selected{% endif %}>
+        Verified
+    </option>
+
+    <option value="rejected"
+        {% if payment.payment_status == 'rejected' %}selected{% endif %}>
+        Rejected
+    </option>
+
+</select>
+
+
+
+
+
+
+
+                            <button type="submit" class="update-btn">
+                                Update
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="8" class="empty-message">
+                        No payment records found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

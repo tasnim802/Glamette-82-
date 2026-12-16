@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | Glamette</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="profile-page">
+
+<nav class="navbar navbar-default glam-navbar">
+    <div class="container">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='images/glamette-logo (2).jpeg') }}"
+                     class="site-logo" alt="Glamette">
+            </a>
+        </div>
+
+        <ul class="nav navbar-nav navbar-right">
+            <li><a href="{{ url_for('products') }}">Shop</a></li>
+            <li><a href="{{ url_for('cart') }}">My Cart</a></li>
+            <li><a href="{{ url_for('customer_dashboard') }}">Dashboard</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="profile-section">
+
+    <div class="container">
+
+        <div class="profile-heading">
+            <p>GLAMETTE CUSTOMER SPACE</p>
+            <h2>My Profile</h2>
+            <span>Manage your personal information</span>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-top">
+                <div class="profile-avatar">G</div>
+
+                <div>
+                    <h3>Customer Profile</h3>
+                    <p>Your personal account information</p>
+                </div>
+            </div>
+
+            <div class="profile-divider"></div>
+
+            <form id="profileForm">
+
+                <div class="row">
+
+                    <div class="col-md-6">
+                        <div class="profile-field">
+                            <label>Full Name</label>
+                            <input type="text" class="form-control"
+                                   value="" placeholder="Enter your full name"
+                                   id="profileName" disabled>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="profile-field">
+                            <label>Email Address</label>
+                            <input type="email" class="form-control"
+                                   value="" placeholder="Enter your email"
+                                   id="profileEmail" disabled>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="profile-field">
+                            <label>Phone Number</label>
+                            <input type="tel" class="form-control"
+                                   value="" placeholder="Enter your phone number"
+                                   id="profilePhone" disabled>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="profile-field">
+                            <label>City / District</label>
+                            <input type="text" class="form-control"
+                                   value="" placeholder="Enter your city"
+                                   id="profileCity" disabled>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="profile-field">
+                            <label>Delivery Address</label>
+                            <textarea class="form-control"
+                                      id="profileAddress"
+                                      placeholder="Enter your delivery address"
+                                      disabled></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="profile-actions">
+
+                    <button type="button" id="editProfileBtn"
+                            class="profile-edit-btn">
+                        Edit Profile
+                    </button>
+
+                    <button type="button" id="saveProfileBtn"
+                            class="profile-save-btn" style="display:none;">
+                        Save Changes
+                    </button>
+
+                    <button type="button" id="cancelProfileBtn"
+                            class="profile-cancel-btn" style="display:none;">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div id="profileMessage" class="profile-message"></div>
+
+        </div>
+
+        <div class="profile-back">
+            <a href="{{ url_for('customer_dashboard') }}">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+const profileFields = [
+    "profileName",
+    "profileEmail",
+    "profilePhone",
+    "profileCity",
+    "profileAddress"
+];
+
+let originalValues = {};
+
+const editBtn = document.getElementById("editProfileBtn");
+const saveBtn = document.getElementById("saveProfileBtn");
+const cancelBtn = document.getElementById("cancelProfileBtn");
+const message = document.getElementById("profileMessage");
+
+function setProfileEditable(editable) {
+    profileFields.forEach(function(id) {
+        document.getElementById(id).disabled = !editable;
+    });
+}
+
+function showOriginalValues() {
+    profileFields.forEach(function(id) {
+        document.getElementById(id).value = originalValues[id];
+    });
+}
+
+editBtn.addEventListener("click", function() {
+
+    profileFields.forEach(function(id) {
+        originalValues[id] = document.getElementById(id).value;
+    });
+
+    setProfileEditable(true);
+
+    editBtn.style.display = "none";
+    saveBtn.style.display = "inline-block";
+    cancelBtn.style.display = "inline-block";
+
+    message.textContent = "";
+});
+
+cancelBtn.addEventListener("click", function() {
+
+    showOriginalValues();
+    setProfileEditable(false);
+
+    editBtn.style.display = "inline-block";
+    saveBtn.style.display = "none";
+    cancelBtn.style.display = "none";
+});
+
+saveBtn.addEventListener("click", function() {
+
+    message.textContent =
+        "Profile editing is ready. Database saving will be added later.";
+
+    message.style.color = "#8D715D";
+
+    setProfileEditable(false);
+
+    editBtn.style.display = "inline-block";
+    saveBtn.style.display = "none";
+    cancelBtn.style.display = "none";
+});
+</script>
+
+</body>
+</html>
+

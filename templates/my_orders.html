@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | Glamette</title>
+
+    <link rel="stylesheet"
+          href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="orders-page">
+
+<nav class="navbar navbar-default glam-navbar">
+    <div class="container">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='images/glamette-logo (2).jpeg') }}"
+                     class="site-logo" alt="Glamette">
+            </a>
+        </div>
+
+        <ul class="nav navbar-nav navbar-right">
+            <li><a href="{{ url_for('products') }}">Shop</a></li>
+            <li><a href="{{ url_for('cart') }}">My Cart</a></li>
+            <li><a href="{{ url_for('customer_dashboard') }}">Dashboard</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="orders-section">
+    <div class="container">
+
+        <div class="orders-heading">
+            <p>GLAMETTE CUSTOMER SPACE</p>
+            <h2>My Orders</h2>
+            <span>View and manage your purchases</span>
+        </div>
+
+        <div class="orders-card">
+
+            <div class="orders-card-heading">
+                <h3>Order History</h3>
+                <span>Recent orders</span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table orders-table">
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Order Date</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                    {% if orders %}
+
+                        {% for order in orders %}
+
+                        <tr>
+                            <td>
+                                #{{ order.order_number }}
+                            </td>
+
+                            <td>
+                                {{ order.created_at or 'N/A' }}
+                            </td>
+
+                            <td>
+                                ৳ {{ order.total_amount }}
+                            </td>
+
+                            <td>
+                                <span class="order-badge {{ order.order_status }}">
+                                    {{ (order.order_status or 'pending')|title }}
+                                </span>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="4" class="text-center">
+                                <h4>No Orders Found</h4>
+                                <p>Your orders will appear here after checkout.</p>
+                                <a href="{{ url_for('products') }}">
+                                    Start Shopping
+                                </a>
+                            </td>
+                        </tr>
+
+                    {% endif %}
+
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="orders-note">
+                Order information and status will be updated
+                by the Glamette admin.
+            </div>
+
+        </div>
+
+        <div class="orders-back">
+            <a href="{{ url_for('customer_dashboard') }}">
+                ← Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

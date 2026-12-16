@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customers | Glamette Admin</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .customer-page {
+            padding: 35px;
+        }
+
+        .customer-table-wrapper {
+            overflow-x: auto;
+            background: #FFFCF8;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .customer-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .customer-table th,
+        .customer-table td {
+            padding: 14px;
+            border-bottom: 1px solid #E9DED1;
+            text-align: left;
+        }
+
+        .customer-table th {
+            background: #F7F2EC;
+            color: #49382F;
+        }
+
+        .customer-table td {
+            color: #49382F;
+        }
+
+        .customer-count {
+            margin-bottom: 20px;
+            color: #8D715D;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #8D715D;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="customer-page">
+
+    <a href="{{ url_for('admin_dashboard') }}"
+       class="back-link">
+        ← Back to Dashboard
+    </a>
+
+    <h2>Customer Management</h2>
+
+    <p class="customer-count">
+        Total Registered Customers: {{ customers|length }}
+    </p>
+
+    <div class="customer-table-wrapper">
+
+        <table class="customer-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Total Orders</th>
+                    <th>Joined</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for customer in customers %}
+
+                <tr>
+                    <td>{{ customer.id }}</td>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.email or 'N/A' }}</td>
+                    <td>{{ customer.phone or 'N/A' }}</td>
+                    <td>{{ customer.address or 'N/A' }}</td>
+                    <td>{{ customer.total_orders }}</td>
+                    <td>{{ customer.created_at or 'N/A' }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7" style="text-align:center;">
+                        No customers found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+</body>
+</html>

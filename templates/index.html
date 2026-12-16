@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Glamette | Where Elegance Begins</title>
+
+    <!-- Bootstrap 3 -->
+    <link rel="stylesheet"
+    href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../static/css/style.css">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-default glam-navbar stickytop">
+
+    <div class="container">
+
+        <div class="navbar-header">
+
+            <button type="button"
+            class="navbar-toggle collapsed"
+            data-toggle="collapse"
+            data-target="#glamNavbar">
+
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+
+            </button>
+
+            <a class="navbar-brand" href="index.html">
+
+                <img src="../static/images/glamette-logo (2).jpeg"
+                alt="Glamette Logo"
+                class="site-logo">
+
+            </a>
+
+        </div>
+
+
+
+
+                <div class="collapse navbar-collapse" id="glamNavbar">
+
+    <ul class="nav navbar-nav navbar-right">
+
+        <li>
+            <a href="{{ url_for('home') }}">Home</a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('products') }}">Shop</a>
+        </li>
+
+        <li>
+            <a href="/track-order">Track Order</a>
+        </li>
+
+        <li>
+            <a href="{{ url_for('login') }}">My Account</a>
+        </li>
+
+       <li>
+    <a href="/cart">
+        <span class="glyphicon glyphicon-shopping-cart"></span>
+        Cart
+        <span class="cart-count">0</span>
+    </a>
+</li>
+
+    </ul>
+
+</div>
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero-section">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container">
+        <div class="row">
+
+            <div class="col-md-7 hero-content">
+
+                <p class="subtitle">
+                    WHERE VINTAGE CHARM MEETS MODERN ELEGANCE
+                </p>
+
+                <h1>
+                    Discover Your
+                    <span>Everyday Elegance.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Explore beautiful bags, jewellery, perfumes,
+                    makeup and lifestyle accessories.
+                    Find your favourites with Glamette.
+                </p>
+
+                <a href="{{ url_for('products') }}" class="main-btn">
+                    Explore Collection <span>→</span>
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- ================= CATEGORY SECTION ================= -->
+
+<section class="category-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="subtitle">EXPLORE OUR COLLECTION</p>
+            <h2>Shop By Category</h2>
+            <p>Find something special for every occasion.</p>
+        </div>
+
+        <div class="row category-row">
+
+            <!-- Jewellery -->
+            <div class="col-xs-6 col-sm-3">
+                <a href="/products?category=Jewellery"
+                   class="category-card">
+
+                    <img src="{{ url_for('static', filename='images/braceletz.jpg.jpeg') }}"
+                         alt="Bracelets and Jewellery">
+
+                    <div class="category-image">
+                        <span>Bracelets & Jewellery</span>
+                    </div>
+
+                </a>
+            </div>
+
+            <!-- Phone Covers -->
+            <div class="col-xs-6 col-sm-3">
+                <a href="/products?category=Phone%20Covers"
+                   class="category-card">
+
+                    <img src="{{ url_for('static', filename='images/phonecover.jpg.jpeg') }}"
+                         alt="Phone Covers">
+
+                    <div class="category-image">
+                        <span>Phone Covers</span>
+                    </div>
+
+                </a>
+            </div>
+
+            <!-- Bags -->
+            <div class="col-xs-6 col-sm-3">
+                <a href="/products?category=Bags"
+                   class="category-card">
+
+                    <img src="{{ url_for('static', filename='images/jwellery (2).jpg') }}"
+                         alt="Bags">
+
+                    <div class="category-image">
+                        <span>Bags</span>
+                    </div>
+
+                </a>
+            </div>
+
+            <!-- Watches -->
+            <div class="col-xs-6 col-sm-3">
+                <a href="/products?category=Watches"
+                   class="category-card">
+
+                    <img src="{{ url_for('static', filename='images/watch.jpg.jpeg') }}"
+                         alt="Watches">
+
+                    <div class="category-image">
+                        <span>Watches</span>
+                    </div>
+
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURED PRODUCTS ================= -->
+
+<section class="featured-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <p class="subtitle">HANDPICKED FOR YOU</p>
+
+            <h2>Featured Products</h2>
+
+            <p>
+                Our selected favourites, just for you.
+            </p>
+
+        </div>
+
+        <!-- Products will load using JavaScript -->
+        <div class="row" id="featuredProducts">
+
+            <!-- JavaScript product cards will appear here -->
+
+        </div>
+
+        <div class="text-center view-all">
+
+            <a href="products" class="text-link">
+                View All Products →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PRE-ORDER BANNER ================= -->
+
+<section class="preorder-section">
+
+    <div class="container text-center">
+
+        <p class="subtitle">
+            YOUR STYLE, YOUR CHOICE
+        </p>
+
+        <h2>
+            Love It. Choose It. Pre-order It.
+        </h2>
+
+        <p>
+            Your favourite finds are just a few clicks away.
+            Place your order and follow its journey with Glamette.
+        </p>
+
+        <a href="products" class="light-btn">
+            Start Shopping
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= NEW ARRIVALS ================= -->
+
+<section class="new-arrivals-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <p class="subtitle">JUST ARRIVED</p>
+
+            <h2>New Arrivals</h2>
+
+            <p>
+                Discover the latest additions to our collection.
+            </p>
+
+        </div>
+
+        <div class="row" id="newArrivals">
+
+            <!-- New arrival products will load here -->
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="glam-footer">
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-sm-6">
+
+                <img src="../static/images/glamette-logo (2).jpeg"
+                alt="Glamette Logo"
+                class="footer-logo">
+
+                <p>
+                    Where vintage charm meets modern elegance.
+                </p>
+
+            </div>
+
+            <div class="col-sm-3">
+
+                <h4>Quick Links</h4>
+
+                <a href="index.html">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="order_tracking.html">Track Order</a>
+
+            </div>
+
+            <div class="col-sm-3">
+
+                <h4>My Account</h4>
+
+                <a href="login.html">Login</a>
+                <a href="cart.html">Shopping Cart</a>
+                <a href="admin_dashboard.html">Admin</a>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="text-center">
+
+            <p>
+                © 2026 Glamette. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+<script src="../static/js/app.js"></script>
+
+</body>
+</html>

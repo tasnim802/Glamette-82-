@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | Glamette</title>
+
+    <link rel="stylesheet"
+    href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar navbar-default glam-navbar">
+    <div class="container">
+
+        <div class="navbar-header">
+            <a class="navbar-brand" href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='images/glamette-logo (2).jpeg') }}"
+                     class="site-logo" alt="Glamette">
+            </a>
+        </div>
+
+        <ul class="nav navbar-nav navbar-right">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('products') }}">Shop</a></li>
+            <li class="active"><a href="{{ url_for('cart') }}">Cart</a></li>
+            <li><a href="{{ url_for('login') }}">Account</a></li>
+        </ul>
+
+    </div>
+</nav>
+
+
+<section class="cart-section">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="subtitle">YOUR SELECTED ITEMS</p>
+            <h2>Shopping Cart</h2>
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-8">
+
+                <div id="cartItems">
+                    <!-- Cart products will load here -->
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="cart-summary">
+
+                    <h3>Order Summary</h3>
+
+                    <div class="summary-line">
+                        <span>Total Items</span>
+                        <strong id="totalItems">0</strong>
+                    </div>
+
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong id="cartSubtotal">৳ 0</strong>
+                    </div>
+
+                    <hr>
+
+                    <div class="summary-line total-line">
+                        <span>Total</span>
+                        <strong id="cartTotal">৳ 0</strong>
+                    </div>
+
+                    <p class="cart-note">
+                        Delivery charge, if applicable, will be
+                        confirmed before order completion.
+                    </p>
+
+                    <a href="{{ url_for('checkout') }}"
+                       class="checkout-btn"
+                       id="checkoutButton">
+                        Proceed to Checkout →
+                    </a>
+
+                    <a href="{{ url_for('products') }}"
+                       class="continue-shopping">
+                        Continue Shopping
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer class="glam-footer">
+    <div class="container text-center">
+        <p>© 2026 Glamette. All Rights Reserved.</p>
+    </div>
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

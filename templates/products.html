@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop | Glamette</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+    href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-default glam-navbar">
+
+    <div class="container">
+
+        <div class="navbar-header">
+
+            <button type="button"
+            class="navbar-toggle collapsed"
+            data-toggle="collapse"
+            data-target="#shopNavbar">
+
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+
+            </button>
+
+            <a class="navbar-brand" href="{{ url_for('home') }}">
+
+                <img src="{{ url_for('static', filename='images/glamette-logo (2).jpeg') }}"
+                class="site-logo"
+                alt="Glamette">
+
+            </a>
+
+        </div>
+
+        <div class="collapse navbar-collapse" id="shopNavbar">
+
+            <ul class="nav navbar-nav navbar-right">
+
+                <li>
+                    <a href="{{ url_for('home') }}">Home</a>
+                </li>
+
+                <li class="active">
+                    <a href="{{ url_for('products') }}">Shop</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('cart') }}">
+                        Cart <span class="cart-count">0</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('login') }}">Account</a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= SHOP SECTION ================= -->
+
+<section class="shop-section">
+
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="section-heading">
+
+            <p class="subtitle">DISCOVER YOUR FAVOURITES</p>
+
+            <h2>Our Collection</h2>
+
+            <p>
+                Explore the Glamette collection and find
+                something special for yourself.
+            </p>
+
+        </div>
+
+
+        <!-- Search and Availability -->
+        <div class="shop-toolbar">
+
+            <div class="search-box">
+
+                <input
+                    type="search"
+                    id="productSearch"
+                    class="form-control"
+                    placeholder="Search products..."
+                >
+
+            </div>
+
+            <div class="availability-box">
+
+                <select id="availabilityFilter" class="form-control">
+
+                    <option value="All">All Availability</option>
+
+                    <option value="Ready Stock">Ready Stock</option>
+
+                    <option value="Pre-order">Pre-order</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- Category Filter -->
+        <div class="category-filter" id="categoryFilters">
+
+            <button class="filter-btn active" data-category="All">
+                All
+            </button>
+
+            <button class="filter-btn" data-category="Jewellery">
+                Jewellery
+            </button>
+
+            <button class="filter-btn" data-category="Phone Covers">
+                Phone Covers
+            </button>
+
+            <button class="filter-btn" data-category="Bags">
+                Bags
+            </button>
+
+            <button class="filter-btn" data-category="Watches">
+                Watches
+            </button>
+
+            <button class="filter-btn" data-category="Cosmetics">
+                Cosmetics
+            </button>
+              <button class="filter-btn" data-category="Perfume">
+                Perfumes
+            </button>
+
+        </div>
+
+
+        <!-- Product Count -->
+        <div class="product-count-wrapper">
+
+            <p id="productResultCount" class="product-result-count">
+                Loading products...
+            </p>
+
+        </div>
+
+
+        <!-- Products -->
+        <div class="row" id="allProducts">
+
+            <!-- JavaScript will load products here -->
+
+        </div>
+
+
+        <!-- No Products Message -->
+        <div id="noProductsMessage" class="no-products-message"
+             style="display: none;">
+
+            <h3>No Products Found</h3>
+
+            <p>
+                Sorry! We couldn't find any matching products.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="glam-footer">
+
+    <div class="container text-center">
+
+        <p>
+            © 2026 Glamette. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

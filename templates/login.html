@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Glamette</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <!-- Logo / Brand -->
+        <div class="login-brand">
+            <h1>Glamette</h1>
+            <p>PRE-ORDER MANAGEMENT SYSTEM</p>
+        </div>
+
+        <!-- Login Heading -->
+        <div class="login-heading">
+            <h2>Welcome Back!</h2>
+            <p>Login to your account to continue.</p>
+        </div>
+
+        <!-- Flash Messages -->
+    
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endwith %}
+        <!-- Login Form -->
+        <form action="{{ url_for('login') }}" method="POST">
+
+            <!-- Account Role -->
+            <div class="form-group">
+                <label for="role">Login As</label>
+
+                <select name="role" id="role" class="form-control" required>
+                    <option value="customer">Customer</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    class="form-control"
+                    placeholder="Enter your email"
+                    required
+                >
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    class="form-control"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <!-- Remember / Forgot Password -->
+            <div class="login-options">
+
+                <label class="remember-option">
+                    <input type="checkbox" name="remember">
+                    Remember me
+                </label>
+
+                <a href="#" class="forgot-password">
+                    Forgot Password?
+                </a>
+
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <!-- Register Link -->
+        <div class="register-link">
+            <p>
+                Don't have an account?
+                <a href="{{ url_for('register') }}">Create Account</a>
+            </p>
+        </div>
+
+        <!-- Back to Home -->
+        <div class="back-home-wrapper">
+            <a href="{{ url_for('home') }}" class="back-home">
+                 Back to Home
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

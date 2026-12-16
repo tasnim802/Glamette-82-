@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Track Order | Glamette</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .track-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .track-search-card,
+        .track-result,
+        .track-help {
+            background: #FFFCF8;
+            border: 1px solid #E9DED1;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .track-input-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .track-input-row input {
+            flex: 1;
+            min-width: 200px;
+            padding: 13px;
+            border: 1px solid #B9A18C;
+            border-radius: 7px;
+        }
+
+        .track-input-row button {
+            padding: 13px 22px;
+            background: #49382F;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .track-error {
+            color: #b3261e;
+            margin-top: 15px;
+        }
+
+        .track-result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .track-status {
+            background: #E9DED1;
+            color: #49382F;
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .track-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .track-details small {
+            display: block;
+            color: #8D715D;
+            margin-bottom: 7px;
+        }
+
+        .track-details strong {
+            color: #49382F;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            color: #8D715D;
+        }
+
+        .timeline-dot {
+            width: 13px;
+            height: 13px;
+            border: 2px solid #B9A18C;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .timeline-item.completed .timeline-dot,
+        .timeline-item.current .timeline-dot {
+            background: #49382F;
+            border-color: #49382F;
+        }
+
+        .timeline-item.completed,
+        .timeline-item.current {
+            color: #49382F;
+            font-weight: bold;
+        }
+
+        .track-back {
+            text-decoration: none;
+            color: #49382F;
+        }
+
+        .track-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+        }
+
+        .track-brand {
+            color: #49382F;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .track-heading {
+            margin-bottom: 25px;
+        }
+
+        .product-list {
+            padding-left: 20px;
+            color: #49382F;
+        }
+
+        @media(max-width: 500px) {
+            .track-container {
+                margin: 20px auto;
+            }
+
+            .track-input-row button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="track-page">
+
+    <nav class="track-navbar">
+
+        <a href="{{ url_for('customer_dashboard') }}"
+           class="track-brand">
+            GLAMETTE
+        </a>
+
+        <a href="{{ url_for('my_orders') }}"
+           class="track-back">
+            ← My Orders
+        </a>
+
+    </nav>
+
+
+    <main class="track-container">
+
+        <div class="track-heading">
+
+            <span class="track-tag">ORDER UPDATES</span>
+
+            <h1>Track Your Order</h1>
+
+            <p>
+                Enter your Order Number to check your current order status.
+            </p>
+
+        </div>
+
+
+        <div class="track-search-card">
+
+            <form method="POST"
+                  action="{{ url_for('track_order') }}">
+
+                <label for="order_number">
+                    Order Number
+                </label>
+
+                <div class="track-input-row">
+
+                    <input
+                        type="text"
+                        id="order_number"
+                        name="order_number"
+                        placeholder="Enter your Order Number"
+                        value="{{ request.form.get('order_number', '') }}"
+                        required
+                    >
+
+                    <button type="submit">
+                        Track Order
+                    </button>
+
+                </div>
+
+            </form>
+
+            {% if error %}
+                <p class="track-error">{{ error }}</p>
+            {% endif %}
+
+        </div>
+
+
+        {% if order %}
+
+        <div class="track-result">
+
+            <div class="track-result-header">
+
+                <div>
+                    <span class="track-tag">ORDER DETAILS</span>
+
+                    <h2>{{ order.order_number }}</h2>
+                </div>
+
+                <span class="track-status">
+                    {{ order.order_status|title }}
+                </span>
+
+            </div>
+
+
+            <div class="track-details">
+
+                <div>
+                    <small>Order Date</small>
+                    <strong>{{ order.created_at }}</strong>
+                </div>
+
+                <div>
+                    <small>Total Amount</small>
+                    <strong>
+                        ৳{{ "{:,.2f}".format(order.total_amount or 0) }}
+                    </strong>
+                </div>
+
+                <div>
+                    <small>Total Products</small>
+                    <strong>{{ items|length }}</strong>
+                </div>
+
+            </div>
+
+
+            <h3>Products</h3>
+
+            <ul class="product-list">
+
+                {% for item in items %}
+
+                <li>
+                    {{ item.product_name }}
+                    {% if item.color_name %}
+                        - {{ item.color_name }}
+                    {% endif %}
+                    (Qty: {{ item.quantity }})
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+
+            <h3 class="timeline-title">
+                Order Progress
+            </h3>
+
+            {% if order.order_status|lower == 'cancelled' %}
+
+                <p class="track-error">
+                    This order has been cancelled.
+                </p>
+
+            {% else %}
+
+                <div class="order-timeline">
+
+                    {% for stage in timeline %}
+
+                    <div class="timeline-item
+                        {% if stage.completed %}completed{% endif %}
+                        {% if stage.current %}current{% endif %}">
+
+                        <span class="timeline-dot"></span>
+
+                        <span class="timeline-label">
+                            {{ stage.label }}
+                        </span>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="track-help">
+
+            <h3>Need Help?</h3>
+
+            <p>
+                If you have questions about your order,
+                please contact Glamette through our Facebook page.
+            </p>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders | Glamette</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #F7F2EC;
+            color: #342720;
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            background: #342720;
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 { margin: 0; letter-spacing: 3px; }
+
+        .header a {
+            color: #F5E9DC;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 92%;
+            margin: 35px auto;
+        }
+
+        .page-title h1 { color: #49382F; }
+        .page-title p { color: #8D796A; }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .summary-card {
+            background: #FFFCF8;
+            border: 1px solid #E9DED1;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .summary-card p {
+            color: #8D796A;
+            font-size: 13px;
+        }
+
+        .summary-card h2 {
+            color: #49382F;
+            margin: 5px 0;
+        }
+
+        .orders-box {
+            background: #FFFCF8;
+            border: 1px solid #E9DED1;
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .orders-box h2 { color: #49382F; }
+
+        .filter-row {
+            display: flex;
+            gap: 12px;
+            margin: 18px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-row input,
+        .filter-row select {
+            padding: 11px;
+            border: 1px solid #D8C8B8;
+            border-radius: 7px;
+            background: white;
+        }
+
+        .filter-row input {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .order-card {
+            border: 1px solid #E9DED1;
+            border-radius: 9px;
+            padding: 18px;
+            margin-bottom: 16px;
+            background: white;
+        }
+
+        .order-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #EEE5DC;
+            padding-bottom: 12px;
+        }
+
+        .order-top h3 {
+            margin: 0 0 7px;
+            color: #49382F;
+        }
+
+        .order-top p {
+            font-size: 12px;
+            color: #8D796A;
+            margin: 4px 0;
+        }
+
+        .order-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            padding: 15px 0;
+        }
+
+        .order-details h4 {
+            color: #49382F;
+            margin: 5px 0 10px;
+        }
+
+        .order-details p {
+            font-size: 13px;
+            color: #806F63;
+            margin: 7px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .status-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .status-control select {
+            padding: 9px;
+            border: 1px solid #D8C8B8;
+            border-radius: 6px;
+        }
+
+        .save-btn {
+            padding: 9px 14px;
+            border: none;
+            background: #49382F;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .order-status {
+            display: inline-block;
+            padding: 6px 10px;
+            background: #EFE5D9;
+            color: #72563F;
+            border-radius: 20px;
+            font-size: 11px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px 10px;
+            color: #9B806B;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 7px;
+            margin: 12px 0;
+            background: #E8F2E6;
+            color: #345B35;
+        }
+
+        .message.error {
+            background: #F8E6E2;
+            color: #A04438;
+        }
+
+        @media(max-width: 750px) {
+            .summary { grid-template-columns: repeat(2, 1fr); }
+            .order-details { grid-template-columns: 1fr; }
+        }
+
+        @media(max-width: 450px) {
+            .summary { grid-template-columns: 1fr; }
+            .header { padding: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <h2>GLAMETTE</h2>
+    <a href="{{ url_for('admin_dashboard') }}">← Admin Dashboard</a>
+</header>
+
+<main class="container">
+
+    <div class="page-title">
+        <h1>Order Management</h1>
+        <p>View customer orders and manage their status.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {% if category == 'error' %}error{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    {% set ns = namespace(pending=0, processing=0, delivered=0) %}
+
+    {% for order in orders %}
+        {% if order.order_status == 'pending' %}
+            {% set ns.pending = ns.pending + 1 %}
+        {% elif order.order_status in ['confirmed', 'processing', 'shipped'] %}
+            {% set ns.processing = ns.processing + 1 %}
+        {% elif order.order_status == 'delivered' %}
+            {% set ns.delivered = ns.delivered + 1 %}
+        {% endif %}
+    {% endfor %}
+
+    <section class="summary">
+
+        <div class="summary-card">
+            <p>Total Orders</p>
+            <h2>{{ orders|length }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Pending Orders</p>
+            <h2>{{ ns.pending }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Processing Orders</p>
+            <h2>{{ ns.processing }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Delivered Orders</p>
+            <h2>{{ ns.delivered }}</h2>
+        </div>
+
+    </section>
+
+    <section class="orders-box">
+
+        <h2>All Customer Orders</h2>
+
+        <div class="filter-row">
+
+            <input
+                type="text"
+                id="orderSearch"
+                placeholder="Search order ID or customer name..."
+            >
+
+            <select id="statusFilter">
+                <option value="all">All Status</option>
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+            </select>
+
+        </div>
+
+        <div id="ordersContainer">
+
+            {% for order in orders %}
+
+                <div
+                    class="order-card"
+                    data-search="{{ (order.order_number ~ ' ' ~ order.customer_name)|lower }}"
+                    data-status="{{ order.order_status|lower }}"
+                >
+
+                    <div class="order-top">
+
+                        <div>
+                            <h3>{{ order.order_number }}</h3>
+                            <p>{{ order.created_at }}</p>
+                        </div>
+
+                        <span class="order-status">
+                            {{ order.order_status|replace('_', ' ')|title }}
+                        </span>
+
+                    </div>
+
+                    <div class="order-details">
+
+                        <div>
+                            <h4>Customer Information</h4>
+
+                            <p>
+                                <strong>Name:</strong>
+                                {{ order.customer_name or 'N/A' }}
+                            </p>
+
+                            <p>
+                                <strong>Phone:</strong>
+                                {{ order.customer_phone or 'N/A' }}
+                            </p>
+
+                            <p>
+                                <strong>Email:</strong>
+                                {{ order.customer_email or 'N/A' }}
+                            </p>
+
+                            <p>
+                                <strong>Address:</strong>
+                                {{ order.delivery_address or 'N/A' }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <h4>Payment & Order Amount</h4>
+
+                            <p>
+                                Subtotal:
+                                ৳ {{ order.subtotal or 0 }}
+                            </p>
+
+                            <p>
+                                Delivery Charge:
+                                ৳ {{ order.delivery_charge or 0 }}
+                            </p>
+
+                            <p>
+                                <strong>Total Amount:</strong>
+                                <strong>৳ {{ order.total_amount or 0 }}</strong>
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('admin_orders') }}"
+                        class="status-control"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="order_id"
+                            value="{{ order.id }}"
+                        >
+
+                        <label>Update Status:</label>
+
+                        <select name="order_status" required>
+
+                            {% for status in [
+                                'pending',
+                                'confirmed',
+                                'processing',
+                                'shipped',
+                                'delivered',
+                                'cancelled'
+                            ] %}
+
+                                <option
+                                    value="{{ status }}"
+                                    {% if order.order_status == status %}selected{% endif %}
+                                >
+                                    {{ status|replace('_', ' ')|title }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <button type="submit" class="save-btn">
+                            Save Status
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty">
+                    <h3>No Orders Found</h3>
+                    <p>Customer orders will appear here after checkout is connected to the database.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div id="noResults" class="empty" style="display:none;">
+            <h3>No Matching Orders</h3>
+            <p>Try another search or status filter.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+    const searchInput = document.getElementById("orderSearch");
+    const statusFilter = document.getElementById("statusFilter");
+    const orderCards = document.querySelectorAll(".order-card");
+    const noResults = document.getElementById("noResults");
+
+    function filterOrders() {
+
+        const search = searchInput.value.toLowerCase().trim();
+        const status = statusFilter.value;
+
+        let visibleCount = 0;
+
+        orderCards.forEach(card => {
+
+            const searchText = card.dataset.search || "";
+            const orderStatus = card.dataset.status || "";
+
+            const matchesSearch = searchText.includes(search);
+            const matchesStatus = status === "all" || orderStatus === status;
+
+            if (matchesSearch && matchesStatus) {
+                card.style.display = "";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+        noResults.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", filterOrders);
+    statusFilter.addEventListener("change", filterOrders);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | Glamette</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-page">
+
+<div class="container">
+    <div class="login-wrapper">
+
+        <h2>Advance Payment</h2>
+        <p class="login-subtitle">Complete your Glamette order payment details</p>
+
+        <div class="payment-instructions">
+            <h4>Payment Instructions</h4>
+            <p>Payment Method: bKash / Nagad</p>
+            <p>Merchant/Personal Number: Your payment number</p>
+            <p>Follow the payment instructions before submitting.</p>
+        </div>
+
+        <form   action="{{ url_for('payment') }}"
+      method="POST">
+<form id="paymentForm"
+    
+            <input type="hidden" name="order_id" value="{{ order_id }}">
+
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select name="payment_method" class="form-control" required>
+                    <option value="">Select Method</option>
+                    <option value="bKash">bKash</option>
+                    <option value="Nagad">Nagad</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Sender Phone Number</label>
+                <input type="tel" name="sender_number"
+                       class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label>Transaction ID</label>
+                <input type="text" name="transaction_id"
+                       class="form-control" required>
+            </div>
+
+            <button type="submit" class="login-submit">
+                Submit Payment Information
+            </button>
+
+        </form>
+
+        <p class="cart-note">
+            Payment will remain pending until verified by the admin.
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>

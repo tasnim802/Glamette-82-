@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Glamette</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="auth-page">
+
+<div class="container">
+    <div class="login-wrapper">
+
+        <!-- Logo -->
+        <a href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='images/glamette-logo.jpeg') }}"
+                 class="register-logo"
+                 alt="Glamette">
+        </a>
+
+        <!-- Heading -->
+        <h2>Create Your Account</h2>
+        <p class="login-subtitle">Join the Glamette experience</p>
+
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        <!-- REGISTRATION FORM -->
+        <form action="{{ url_for('register') }}" method="POST">
+
+            <!-- Full Name -->
+            <div class="form-group">
+                <label for="name">Full Name</label>
+
+                <input
+                    type="text"
+                    name="name"
+                    id="name"
+                    class="form-control"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required>
+            </div>
+
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    class="form-control"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required>
+            </div>
+
+
+            <!-- Phone -->
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+
+                <input
+                    type="tel"
+                    name="phone"
+                    id="phone"
+                    class="form-control"
+                    placeholder="01XXXXXXXXX"
+                    pattern="01[0-9]{9}"
+                    title="Enter a valid 11-digit Bangladesh mobile number"
+                    autocomplete="tel"
+                    required>
+            </div>
+
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    class="form-control"
+                    placeholder="Create a password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required>
+            </div>
+
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+
+                <input
+                    type="password"
+                    name="confirm_password"
+                    id="confirm_password"
+                    class="form-control"
+                    placeholder="Confirm password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required>
+            </div>
+
+
+            <!-- Submit Button -->
+            <button type="submit" class="login-submit">
+                Create Account
+            </button>
+
+        </form>
+
+
+        <!-- Login Link -->
+        <p class="register-link">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+
+
+        <!-- Back Home -->
+        <a href="{{ url_for('home') }}" class="back-home">
+            ← Back to Homepage
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

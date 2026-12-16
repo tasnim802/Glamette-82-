@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Dashboard | Glamette</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="customer-dashboard-page">
+
+<nav class="navbar navbar-default glam-navbar">
+    <div class="container">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="{{ url_for('home') }}">
+                <img src="{{ url_for('static', filename='images/glamette-logo (2).jpeg') }}"
+                     class="site-logo" alt="Glamette">
+            </a>
+        </div>
+
+        <ul class="nav navbar-nav navbar-right">
+            <li><a href="{{ url_for('products') }}">Shop</a></li>
+            <li><a href="{{ url_for('cart') }}">My Cart</a></li>
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="customer-dashboard">
+    <div class="container">
+
+        <div class="dashboard-welcome">
+            <p class="dashboard-subtitle">GLAMETTE CUSTOMER SPACE</p>
+            <h2>Welcome to Your Dashboard!</h2>
+            <p>Manage your account and keep track of your orders.</p>
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="dashboard-icon">♡</div>
+                    <h3>My Profile</h3>
+                    <p>View and manage your personal information.</p>
+                    <a href="{{ url_for('profile') }}" class="dashboard-link">
+    View Profile →
+</a>
+             </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="dashboard-icon">▣</div>
+                    <h3>My Orders</h3>
+                    <p>Keep track of your previous and current orders.</p>
+                   <a href="{{ url_for('my_orders') }}" class="dashboard-link">
+    View Orders →
+</a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="dashboard-card">
+                    <div class="dashboard-icon">⌖</div>
+                    <h3>Track Order</h3>
+                    <p>Check the latest status of your orders.</p>
+                 
+<a href="{{ url_for('track_order') }}" class="dashboard-link">
+    Track Order →
+</a>
+
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="dashboard-shop">
+            <h3>Looking for something beautiful?</h3>
+            <p>Explore the latest collections at Glamette.</p>
+
+            <a href="{{ url_for('products') }}" class="dashboard-shop-btn">
+                Explore Products →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>
