@@ -85,11 +85,15 @@
                         confirmed before order completion.
                     </p>
 
-                    <a href="{{ url_for('checkout') }}"
-                       class="checkout-btn"
-                       id="checkoutButton">
-                        Proceed to Checkout →
-                    </a>
+                   <a href="{{ url_for('checkout') }}"
+   class="checkout-btn"
+   id="checkoutButton">
+    Proceed to Checkout →
+</a>
+
+<p class="cart-note" style="text-align: center; margin-top: 10px;">
+    Please login to your customer account before checkout.
+</p>
 
                     <a href="{{ url_for('products') }}"
                        class="continue-shopping">

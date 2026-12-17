@@ -14,6 +14,7 @@ from Backend.orders import (
 )
 from flask import (
     Flask,
+    jsonify,
     render_template,
     request,
     redirect,
@@ -125,15 +126,15 @@ def products():
         products=all_products
     )
     
-    
-    
+    from flask import jsonify
+
 @app.route("/api/products")
 def api_products():
 
     products = get_all_products()
 
-    return products
-
+    return jsonify(products)
+  
 # =====================================
 # PRODUCT DETAILS
 # =====================================
@@ -158,8 +159,42 @@ def cart():
 # CHECKOUT PAGE
 # =====================================
 
-@app.route("/checkout", methods=["GET", "POST"])
-def checkout():
+    @app.route("/checkout", methods=["GET", "POST"])
+    def checkout():
+
+          print("CHECKOUT SESSION:", dict(session))
+    print("CHECKOUT REQUEST METHOD:", request.method)
+
+    if not session.get("user_id") or session.get("user_role") != "customer":
+
+        session["after_login_redirect"] = "checkout"
+
+        flash(
+            "Please login to your customer account before checkout.",
+            "warning"
+        )
+
+        return redirect(url_for("login"))
+    
+    
+    
+    
+    @app.route("/checkout", methods=["GET", "POST"])
+    def checkout():
+
+    # CUSTOMER LOGIN REQUIRED
+         if not session.get("user_id") or session.get("user_role") != "customer":
+
+                     session["after_login_redirect"] = "checkout"
+
+        flash(
+            "Please login to your customer account before checkout.",
+            "warning"
+        )
+
+        return redirect(url_for("login"))
+
+    
 
     if request.method == "POST":
 
@@ -350,6 +385,16 @@ def login():
 
             return redirect(url_for("login"))
 
+      
+
+
+
+        # SAVE PENDING REDIRECT BEFORE CLEARING SESSION
+        next_page = session.pop(
+            "after_login_redirect",
+            None
+        )
+
         session.clear()
 
         session["user_id"] = user["id"]
@@ -361,10 +406,18 @@ def login():
 
         flash("Login successful!", "success")
 
+        # ADMIN LOGIN
         if user["role"] == "admin":
 
             return redirect(
                 url_for("admin_dashboard")
+            )
+
+        # CUSTOMER RETURNS TO CHECKOUT
+        if next_page == "checkout":
+
+            return redirect(
+                url_for("checkout")
             )
 
         return redirect(
@@ -497,19 +550,39 @@ def customer_dashboard():
 # ADMIN DASHBOARD
 # =====================================
 
-@app.route("/admin-dashboard")
+@app.route("/admin-dashboard", methods=["GET", "POST"])
 @admin_required
 def admin_dashboard():
 
-    # Get statistics from SQLite
-    stats = get_admin_dashboard_stats()
+    if request.method == "POST":
 
-    # Get latest five orders
+        order_id = request.form.get("order_id")
+        new_status = request.form.get("order_status")
+
+        allowed_statuses = [
+            "pending",
+            "confirmed",
+            "processing",
+            "shipped",
+            "delivered",
+            "cancelled"
+        ]
+
+        if new_status not in allowed_statuses:
+            flash("Invalid order status.", "error")
+
+        elif update_order_status(order_id, new_status):
+            flash("Order status updated successfully!", "success")
+
+        else:
+            flash("Could not update order status.", "error")
+
+        return redirect(url_for("admin_dashboard"))
+
+    stats = get_admin_dashboard_stats()
     recent_orders = get_recent_orders(5)
 
-    # Default values if database returns no result
     if stats is None:
-
         stats = {
             "total_customers": 0,
             "total_products": 0,
@@ -523,6 +596,33 @@ def admin_dashboard():
         stats=stats,
         recent_orders=recent_orders
     )
+    
+    
+    
+    
+    
+    #admin req
+    
+    
+from functools import wraps
+
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+
+        # Check whether user is logged in
+        if "user_id" not in session:
+            flash("Please login first.", "warning")
+            return redirect(url_for("login"))
+
+        # Check whether user is an admin
+        if session.get("user_role") != "admin":
+            flash("Access denied! Admin only.", "danger")
+            return redirect(url_for("home"))
+
+        return f(*args, **kwargs)
+
+    return decorated_function
 
 
 # =====================================

@@ -43,8 +43,11 @@
             text-decoration: none;
         }
 
-        @media(max-width: 600px) {
+        .admin-stat-card h2 {
+            word-break: break-word;
+        }
 
+        @media(max-width: 600px) {
             .admin-topbar {
                 flex-wrap: wrap;
                 gap: 15px;
@@ -74,8 +77,7 @@
 
         <nav class="admin-nav">
 
-            <a href="{{ url_for('admin_dashboard') }}"
-               class="active">
+            <a href="{{ url_for('admin_dashboard') }}" class="active">
                 Dashboard
             </a>
 
@@ -87,15 +89,13 @@
                 Orders
             </a>
 
-            <!-- CUSTOMERS -->
             <a href="{{ url_for('admin_customers') }}">
                 Customers
             </a>
 
-            <!-- PAYMENTS: ROUTE WILL BE CONNECTED NEXT -->
-            <a href="{{ url_for('admin_payments') }}">Payments</a>
-
-            
+            <a href="{{ url_for('admin_payments') }}">
+                Payments
+            </a>
 
         </nav>
 
@@ -109,7 +109,7 @@
     <!-- MAIN CONTENT -->
     <main class="admin-main">
 
-        <!-- TOP HEADER -->
+        <!-- HEADER -->
         <header class="admin-topbar">
 
             <div>
@@ -118,79 +118,48 @@
             </div>
 
             <div class="admin-user">
-
                 <span class="admin-avatar">A</span>
 
                 <div>
                     <strong>Administrator</strong>
                     <small>Store Manager</small>
                 </div>
-
             </div>
 
         </header>
 
 
-        <!-- STATISTICS CARDS -->
+        <!-- STATISTICS -->
         <section class="admin-stats">
 
             <div class="admin-stat-card">
-
                 <div class="admin-stat-icon">▣</div>
-
                 <p>Total Orders</p>
-
-                <h2>
-                    {{ stats.total_orders if stats else 0 }}
-                </h2>
-
+                <h2>{{ stats.total_orders|default(0) }}</h2>
                 <small>All time orders</small>
-
             </div>
 
-
             <div class="admin-stat-card">
-
                 <div class="admin-stat-icon">◇</div>
-
                 <p>Total Products</p>
-
-                <h2>
-                    {{ stats.total_products if stats else 0 }}
-                </h2>
-
+                <h2>{{ stats.total_products|default(0) }}</h2>
                 <small>Available products</small>
-
             </div>
 
-
             <div class="admin-stat-card">
-
                 <div class="admin-stat-icon">♙</div>
-
                 <p>Total Customers</p>
-
-                <h2>
-                    {{ stats.total_customers if stats else 0 }}
-                </h2>
-
+                <h2>{{ stats.total_customers|default(0) }}</h2>
                 <small>Registered customers</small>
-
             </div>
 
-
             <div class="admin-stat-card">
-
                 <div class="admin-stat-icon">৳</div>
-
                 <p>Total Revenue</p>
-
                 <h2>
-                    ৳ {{ stats.total_revenue if stats else 0 }}
+                    ৳ {{ "{:,.2f}".format(stats.delivered_sales|default(0)|float) }}
                 </h2>
-
-                <small>Store revenue</small>
-
+                <small>Revenue from delivered orders</small>
             </div>
 
         </section>
@@ -199,10 +168,8 @@
         <!-- RECENT ORDERS AND QUICK ACTIONS -->
         <section class="admin-content-grid">
 
-
             <!-- RECENT ORDERS -->
-            <div class="admin-panel admin-orders-panel"
-                 id="orders">
+            <div class="admin-panel admin-orders-panel" id="orders">
 
                 <div class="admin-panel-heading">
 
@@ -213,9 +180,7 @@
 
                     <a href="{{ url_for('admin_orders') }}"
                        class="admin-view-link">
-
                         View All →
-
                     </a>
 
                 </div>
@@ -226,7 +191,6 @@
                     <table class="admin-table">
 
                         <thead>
-
                             <tr>
                                 <th>Order ID</th>
                                 <th>Customer</th>
@@ -234,9 +198,7 @@
                                 <th>Amount</th>
                                 <th>Status</th>
                             </tr>
-
                         </thead>
-
 
                         <tbody>
 
@@ -244,30 +206,20 @@
 
                             <tr>
 
+                                <td>{{ order.order_number }}</td>
+
+                                <td>{{ order.customer_name }}</td>
+
+                                <td>{{ order.created_at }}</td>
+
                                 <td>
-                                    {{ order.order_number }}
+                                    ৳ {{ "{:,.2f}".format(order.total_amount|float) }}
                                 </td>
 
                                 <td>
-                                    {{ order.customer_name }}
-                                </td>
-
-                                <td>
-                                    {{ order.created_at }}
-                                </td>
-
-                                <td>
-                                    ৳ {{ order.total_amount }}
-                                </td>
-
-                                <td>
-
                                     <span class="admin-badge {{ order.order_status }}">
-
                                         {{ order.order_status|replace('_', ' ')|title }}
-
                                     </span>
-
                                 </td>
 
                             </tr>
@@ -275,14 +227,9 @@
                             {% else %}
 
                             <tr>
-
-                                <td colspan="5"
-                                    class="admin-empty">
-
+                                <td colspan="5" class="admin-empty">
                                     No orders available yet.
-
                                 </td>
-
                             </tr>
 
                             {% endfor %}
@@ -300,16 +247,12 @@
             <div class="admin-panel admin-quick-panel">
 
                 <div class="admin-panel-heading">
-
                     <div>
                         <h2>Quick Actions</h2>
                         <p>Manage your store</p>
                     </div>
-
                 </div>
 
-
-                <!-- MANAGE PRODUCTS -->
                 <a href="{{ url_for('admin_products') }}"
                    class="admin-action-link">
 
@@ -321,11 +264,9 @@
                     </div>
 
                     <b>→</b>
-
                 </a>
 
 
-                <!-- MANAGE ORDERS -->
                 <a href="{{ url_for('admin_orders') }}"
                    class="admin-action-link">
 
@@ -337,11 +278,9 @@
                     </div>
 
                     <b>→</b>
-
                 </a>
 
 
-                <!-- VIEW CUSTOMERS -->
                 <a href="{{ url_for('admin_customers') }}"
                    class="admin-action-link">
 
@@ -353,7 +292,6 @@
                     </div>
 
                     <b>→</b>
-
                 </a>
 
             </div>
@@ -376,13 +314,10 @@
 
         <!-- FOOTER -->
         <footer class="admin-footer">
-
             © 2026 Glamette. All rights reserved.
-
         </footer>
 
     </main>
 
 </body>
-
 </html>
