@@ -187,12 +187,11 @@ def cart():
 
                      session["after_login_redirect"] = "checkout"
 
-        flash(
+    flash(
             "Please login to your customer account before checkout.",
             "warning"
         )
-
-        return redirect(url_for("login"))
+    return redirect(url_for("login"))
 
     
 
